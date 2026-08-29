@@ -1,0 +1,21 @@
+# Custom ByteTrack — tuned for shorter ID switches on moving people (vs default bytetrack.yaml).
+# Used by RobberyDetector with persist=True.
+
+tracker_type: bytetrack
+
+# Wider high-score pool: more boxes enter the first association step (pairs with lower YOLO conf).
+track_high_thresh: 0.08
+
+# Second-stage band is (low_thresh, high_thresh): slightly lower floor recovers tracks on weak frames.
+track_low_thresh: 0.05
+
+# Unmatched high-score dets need this score to spawn a new ID — reduces fragmenting one person into many IDs.
+new_track_thresh: 0.80
+
+# Frames a lost track stays “alive” for re-association (scaled by fps inside the tracker). Larger = tolerate longer gaps.
+track_buffer: 15000
+
+# Max allowed cost in Hungarian match; cost = 1 - IoU. Higher = allow lower IoU links (fast motion / box shift).
+match_thresh: 0.95
+
+fuse_score: True
